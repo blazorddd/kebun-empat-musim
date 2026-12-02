@@ -1,16 +1,21 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Kebun Empat Musim, a seasonal gardening game for the make.fun
+// best-gardening-game bounty (Node 22, standard library only). The game
+// lives in this directory's game/ folder: plain static files a desktop
+// browser loads offline (game/index.html and its ES modules, no library
+// and no network request). You tend four garden beds across 28 days and
+// four seasons, planting six real vegetables (Stroberi, Selada, Tomat,
+// Wortel, Bunga Matahari, Bunga Pink), watering them from a tank that
+// refills each morning, watching the weather, fighting one pest per
+// season, and selling the harvest at a market whose prices shift with
+// the season. The program hands the game in: it copies game/ and
+// screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads, with the vendored
+// make.fun library. Put 3 or 4 PNG or JPEG screenshots in screenshots/
+// (the first by name is the cover) and run it.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// To try it on your own machine, run `node serve.ts` and open
+// http://localhost:8080 in a browser. To build the entry by hand, make
+// an out/ folder and run MAKEFUN_OUTPUT_DIR=out node main.ts.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
